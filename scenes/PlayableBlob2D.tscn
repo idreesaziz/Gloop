@@ -1,0 +1,199 @@
+[gd_scene load_steps=5 format=3 uid="uid://playable_blob_2d"]
+
+[ext_resource type="Script" path="res://scripts/blob_player_controller.gd" id="1_controller"]
+[ext_resource type="Script" path="res://scripts/soft_body_blob.gd" id="2_physics"]
+[ext_resource type="Script" path="res://scripts/physics_tuning_ui.gd" id="3_tuning"]
+[ext_resource type="Script" path="res://scripts/grid_background.gd" id="5_bg"]
+
+[node name="PlayableBlob2D" type="Node3D"]
+
+[node name="Background" type="MeshInstance3D" parent="."]
+script = ExtResource("5_bg")
+transform = Transform3D(25, 0, 0, 0, 15, 0, 0, 0, 1, 0, 0, -1)
+
+[node name="Player" type="Node3D" parent="."]
+script = ExtResource("1_controller")
+
+[node name="PhysicsBlob3D" type="MeshInstance3D" parent="Player"]
+script = ExtResource("2_physics")
+radius = 0.5
+num_vertices = 12
+auto_jump = false
+
+[node name="Camera3D" type="Camera3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 5)
+projection = 1
+size = 5.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Player"]
+transform = Transform3D(0.707, -0.5, 0.5, 0, 0.707, 0.707, -0.707, -0.5, 0.5, 0, 3, 0)
+light_energy = 1.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="GroundMesh" type="CSGBox3D" parent="Ground"]
+size = Vector3(20, 1, 2)
+
+[node name="GroundCollision" type="CollisionShape3D" parent="Ground"]
+
+[node name="TuningLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="TuningUI" type="Control" parent="TuningLayer"]
+script = ExtResource("3_tuning")
+blob_path = NodePath("../../Player/PhysicsBlob3D")
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 456.0
+offset_bottom = 220.0
+
+[node name="Panel" type="PanelContainer" parent="TuningLayer/TuningUI"]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="VBox" type="VBoxContainer" parent="TuningLayer/TuningUI/Panel"]
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="TuningLayer/TuningUI/Panel/VBox"]
+text = "Tuning"
+
+[node name="RowVertices" type="HBoxContainer" parent="TuningLayer/TuningUI/Panel/VBox"]
+theme_override_constants/separation = 8
+
+[node name="VerticesLabel" type="Label" parent="TuningLayer/TuningUI/Panel/VBox/RowVertices"]
+text = "Vertices"
+size_flags_horizontal = 3
+
+[node name="VerticesSlider" type="HSlider" parent="TuningLayer/TuningUI/Panel/VBox/RowVertices"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+
+[node name="VerticesValue" type="Label" parent="TuningLayer/TuningUI/Panel/VBox/RowVertices"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+horizontal_alignment = 2
+text = "12"
+
+[node name="RowRoll" type="HBoxContainer" parent="TuningLayer/TuningUI/Panel/VBox"]
+theme_override_constants/separation = 8
+
+[node name="RollLabel" type="Label" parent="TuningLayer/TuningUI/Panel/VBox/RowRoll"]
+text = "Roll Force"
+size_flags_horizontal = 3
+
+[node name="RollSlider" type="HSlider" parent="TuningLayer/TuningUI/Panel/VBox/RowRoll"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+
+[node name="RollValue" type="Label" parent="TuningLayer/TuningUI/Panel/VBox/RowRoll"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+horizontal_alignment = 2
+text = "40"
+
+[node name="RowRollMode" type="HBoxContainer" parent="TuningLayer/TuningUI/Panel/VBox"]
+theme_override_constants/separation = 8
+
+[node name="RollModeLabel" type="Label" parent="TuningLayer/TuningUI/Panel/VBox/RowRollMode"]
+text = "Roll Mode"
+size_flags_horizontal = 3
+
+[node name="RollModeOption" type="OptionButton" parent="TuningLayer/TuningUI/Panel/VBox/RowRollMode"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+
+[node name="RowSpring" type="HBoxContainer" parent="TuningLayer/TuningUI/Panel/VBox"]
+theme_override_constants/separation = 8
+
+[node name="SpringLabel" type="Label" parent="TuningLayer/TuningUI/Panel/VBox/RowSpring"]
+text = "Spring"
+size_flags_horizontal = 3
+
+[node name="SpringSlider" type="HSlider" parent="TuningLayer/TuningUI/Panel/VBox/RowSpring"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+
+[node name="SpringValue" type="Label" parent="TuningLayer/TuningUI/Panel/VBox/RowSpring"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+horizontal_alignment = 2
+text = "300"
+
+[node name="RowPressure" type="HBoxContainer" parent="TuningLayer/TuningUI/Panel/VBox"]
+theme_override_constants/separation = 8
+
+[node name="PressureLabel" type="Label" parent="TuningLayer/TuningUI/Panel/VBox/RowPressure"]
+text = "Pressure"
+size_flags_horizontal = 3
+
+[node name="PressureSlider" type="HSlider" parent="TuningLayer/TuningUI/Panel/VBox/RowPressure"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+
+[node name="PressureValue" type="Label" parent="TuningLayer/TuningUI/Panel/VBox/RowPressure"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+horizontal_alignment = 2
+text = "30"
+
+[node name="RowDamping" type="HBoxContainer" parent="TuningLayer/TuningUI/Panel/VBox"]
+theme_override_constants/separation = 8
+
+[node name="DampingLabel" type="Label" parent="TuningLayer/TuningUI/Panel/VBox/RowDamping"]
+text = "Damping"
+size_flags_horizontal = 3
+
+[node name="DampingSlider" type="HSlider" parent="TuningLayer/TuningUI/Panel/VBox/RowDamping"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+
+[node name="DampingValue" type="Label" parent="TuningLayer/TuningUI/Panel/VBox/RowDamping"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+horizontal_alignment = 2
+text = "8.0"
+
+[node name="RowSmoothPasses" type="HBoxContainer" parent="TuningLayer/TuningUI/Panel/VBox"]
+theme_override_constants/separation = 8
+
+[node name="SmoothPassesLabel" type="Label" parent="TuningLayer/TuningUI/Panel/VBox/RowSmoothPasses"]
+text = "Curve Smooth"
+size_flags_horizontal = 3
+
+[node name="SmoothPassesSlider" type="HSlider" parent="TuningLayer/TuningUI/Panel/VBox/RowSmoothPasses"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+
+[node name="SmoothPassesValue" type="Label" parent="TuningLayer/TuningUI/Panel/VBox/RowSmoothPasses"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+horizontal_alignment = 2
+text = "2"
+
+[node name="RowSmoothStrength" type="HBoxContainer" parent="TuningLayer/TuningUI/Panel/VBox"]
+theme_override_constants/separation = 8
+
+[node name="SmoothStrengthLabel" type="Label" parent="TuningLayer/TuningUI/Panel/VBox/RowSmoothStrength"]
+text = "Smooth Strength"
+size_flags_horizontal = 3
+
+[node name="SmoothStrengthSlider" type="HSlider" parent="TuningLayer/TuningUI/Panel/VBox/RowSmoothStrength"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+
+[node name="SmoothStrengthValue" type="Label" parent="TuningLayer/TuningUI/Panel/VBox/RowSmoothStrength"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+horizontal_alignment = 2
+text = "0.6"
