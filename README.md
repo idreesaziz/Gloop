@@ -1,25 +1,39 @@
-# 🫧 Gloop - Soft Body Blob Physics Game
+# Gloop - Soft Body Blob Physics Game
 
-A playable 2D platformer featuring a squishy, jiggly blob character with realistic soft-body physics simulation. Built with **Godot 4.5** and featuring procedurally generated smooth curves, spring-mass physics, and googly eyes that follow the blob's rotation!
+> **Note**: This project was developed as a component exploration for a larger game I'm working on. I found the soft-body physics implementation interesting enough to extract and share as a standalone demo. The techniques demonstrated here—particularly the spring-mass system and procedural mesh deformation—may be useful for others working on similar physics simulations.
+
+## Overview
+
+Gloop is a 2D platformer tech demo featuring a deformable blob character with real-time soft-body physics simulation. The implementation uses a spring-mass system with internal pressure modeling, Catmull-Rom spline interpolation for smooth rendering, and a custom PBR shader. Built with Godot 4.5.
+
+The soft-body simulation maintains structural integrity through position-based constraints while allowing natural deformation during movement. Each vertex in the blob's perimeter is connected via springs to its neighbors and the center point, with an internal pressure system that maintains volume consistency.
 
 ![Gameplay](screenshots/gameplay-01.png)
 
-## ✨ Features
+## Features
 
-### 🎮 Gameplay
+### Gameplay
 - **Smooth 2D Platformer Controls** - Move left/right with A/D or arrow keys
 - **Jump Mechanics** - Press Space or Enter to make the blob bounce
 - **Physics-Based Movement** - The blob deforms naturally as it rolls and jumps
 - **Responsive Controls** - Real-time physics simulation with configurable parameters
 
-### 🔬 Advanced Physics System
-- **Spring-Mass Soft Body Simulation** - Vertices connected by springs create realistic deformation
-- **Internal Pressure System** - Maintains blob shape while allowing squash and stretch
-- **Ground Collision** - Multiple vertices detect and respond to ground contact
-- **Velocity Damping** - Smooth, controlled movement with configurable friction
-- **Position-Based Constraints** - Ensures structural integrity during deformation
+### Soft-Body Physics System
 
-### 🎨 Visual Effects
+The core physics implementation uses a spring-mass model where each vertex on the blob's perimeter is connected to:
+- Adjacent vertices via springs (neighbor constraints)
+- The blob's center point via radial springs
+- An internal pressure system that simulates volume conservation
+
+Key features:
+- **Spring-Mass Deformation** - Configurable stiffness and damping for realistic squash and stretch
+- **Internal Pressure Modeling** - Maintains blob volume while allowing natural deformation
+- **Per-Vertex Ground Collision** - Multiple contact points for stable ground interaction
+- **Velocity Damping** - Separate friction coefficients for ground and air states
+- **Position-Based Constraints** - Iterative solver maintains structural integrity during extreme deformation
+- **Physics Substeps** - Multiple iterations per frame for stability
+
+### Visual Rendering
 - **Procedural Mesh Generation** - Real-time mesh rebuilding using Catmull-Rom splines
 - **Smooth Curve Rendering** - Subdivided and smoothed silhouette for organic appearance
 - **Custom Shader** - PBR-based shader with toon shading, rim lighting, and glossy highlights
@@ -37,7 +51,7 @@ A playable 2D platformer featuring a squishy, jiggly blob character with realist
 - **Two Roll Modes** - Tangential (classic rolling) and Gradient (height-based force)
 - **Clean, Documented Codebase** - Well-organized with comprehensive comments
 
-## 📸 Screenshots
+## Screenshots
 
 ### Gameplay in Action
 <table>
@@ -53,7 +67,7 @@ A playable 2D platformer featuring a squishy, jiggly blob character with realist
 
 *Clockwise from top-left: Rolling motion, mid-jump deformation, squash on landing, physics tuning overlay*
 
-## 🎯 Controls
+## Controls
 
 | Input | Action |
 |-------|--------|
@@ -61,7 +75,7 @@ A playable 2D platformer featuring a squishy, jiggly blob character with realist
 | `D` or `→` | Roll Right |
 | `Space` or `Enter` | Jump |
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 - [Godot Engine 4.5+](https://godotengine.org/download)
@@ -86,7 +100,7 @@ A playable 2D platformer featuring a squishy, jiggly blob character with realist
 godot res://scenes/PlayableBlob2D.tscn
 ```
 
-## 🏗️ Project Structure
+## Project Structure
 
 ```
 Gloop/
@@ -106,7 +120,7 @@ Gloop/
 └── README.md                     # You are here!
 ```
 
-## 🔧 Physics Parameters
+## Physics Parameters
 
 The blob's behavior can be tuned in real-time using the overlay UI (top-left during gameplay):
 
@@ -120,7 +134,7 @@ The blob's behavior can be tuned in real-time using the overlay UI (top-left dur
   - *Gradient*: Height-based horizontal force
 - **Curve Smoothing** (0-8 passes, 0.0-1.0 strength): Post-processing for silhouette smoothness
 
-## 🎨 Technical Highlights
+## Technical Implementation Details
 
 ### Soft-Body Physics Implementation
 The blob uses a spring-mass system where:
@@ -143,7 +157,7 @@ The blob uses a spring-mass system where:
 - Inner stroke (outline) for definition
 - Emission and PBR roughness/specular
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Feel free to:
 - Report bugs
@@ -151,20 +165,16 @@ Contributions are welcome! Feel free to:
 - Submit pull requests
 - Share your physics parameter presets!
 
-## 📝 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - Built with [Godot Engine](https://godotengine.org/)
 - Inspired by classic blob platformers and soft-body physics demos
 - Physics simulation based on spring-mass and pressure systems
 
-## 📬 Contact
+## Contact
 
-For questions, suggestions, or just to share your blob creations, feel free to open an issue!
-
----
-
-**Made with ❤️ and lots of jiggly physics**
+For questions, suggestions, or technical discussions about the physics implementation, feel free to open an issue on GitHub.
