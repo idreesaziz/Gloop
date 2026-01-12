@@ -40,7 +40,7 @@ Key features:
 - **Animated Googly Eyes** - Eyes that track body rotation and blink periodically
 - **Grid Background** - World-space aligned grid for visual feedback
 
-### 🛠️ Developer Tools
+### Developer Tools
 - **Real-Time Physics Tuning UI** - Adjust parameters on the fly without restarting
   - Vertex count (6-48)
   - Spring stiffness
